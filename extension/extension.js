@@ -44,12 +44,12 @@ export default class CarmentaExtension extends Extension {
     this._trackFocus();
 
     // virtual keyboard device setup
-    this._virtualDevice = Clutter.get_default_backend()
+    const backend =
+      global.stage.get_context?.().get_backend() ??
+      Clutter.get_default_backend();
+    this._virtualDevice = backend
       .get_default_seat()
-      .create_virtual_device(
-        Clutter.InputDeviceType.KEYBOARD_DEVICE,
-        "Carmenta Virtual Keyboard",
-      );
+      .create_virtual_device(Clutter.InputDeviceType.KEYBOARD_DEVICE);
 
     // Pre-warm a hidden, resident instance so the first real invocation is
     // instant. Only if one isn't already running (so we never pop the window).
